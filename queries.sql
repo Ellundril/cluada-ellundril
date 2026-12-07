@@ -33,3 +33,20 @@ FROM employe e
 JOIN transaction_cafe tc ON tc.employe_id = e.id
 GROUP BY e.nom, e.prenom
 ORDER BY montant_depense DESC;
+
+-- 6. Les personnes qui tirent en moyenne plus de 4 cafés par jour de présence. Quelque chose te surprend ? Note-le en commentaire… puis va voir la question 7 avant de conclure.
+SELECT e.nom, e.prenom,  ROUND(count(tc.boisson)::numeric/(count(DISTINCT tc.horodatage::date)) ,2) AS consommation
+FROM employe e
+JOIN transaction_cafe tc ON tc.employe_id = e.id
+GROUP BY e.nom,e.prenom
+HAVING ROUND(count(tc.boisson)::numeric/(count(DISTINCT horodatage::date)) ,2) >= 4;
+-- C'est Marc Petit qui a une moyenne a 9 cafés par jour. 
+
+--7. Pour la personne repérée en 6 : à quelles heures tire-t-elle ses cafés ? Toutes les boissons sont-elles pour elle ? (Indice : personne ne boit 4 cappuccinos ET 3 chocolats ET 2 thés par jour. Hypothèse plausible : elle badge pour tout son open space. Une anomalie n'est pas une preuve.)
+SELECT EXTRACT(hour FROM tc.horodatage) AS heure, count(tc.boisson) AS nb_boissons
+FROM transaction_cafe tc
+JOIN employe e ON tc.employe_id = e.id
+WHERE e.nom = 'Petit' AND e.prenom = 'Marc'
+GROUP BY heure 
+ORDER BY heure;
+-- Elle tire ses cafés à 8, 9, 10, 11, 14, 15 et 16 h. 
