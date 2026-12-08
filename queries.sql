@@ -86,10 +86,18 @@ WHERE tc.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18' AND tc.horodatag
 
 --12. La question à 1 million : qui était physiquement présent·e ces soirs-là ? Le badge de la porte peut s'emprunter… mais on vient en voiture avec son propre badge de parking. Croise les accès parking avec les horaires des badgeages suspects.
 
-SELECT p.horodatage, b.employe_id AS badge_employe, p.employe_id AS parking_employe
+SELECT p.horodatage AS horaire_parking, b.employe_id AS badge_employe, p.employe_id AS parking_employe
 FROM badgeage b
 JOIN acces_parking p ON p.horodatage::date = b.horodatage::date 
 WHERE p.horodatage::time > '21:00' AND b.horodatage::time > '21:00' AND p.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18';
 
 -- le badge qui a ouverrt la porte appartient à l'employee avec l'iD 15 alors que le badge du parking appratient à l'employee avec l'ID 16
 
+--13.Vérifie ton hypothèse : la personne suspectée a-t-elle badgé à une porte avec son propre badge ces soirs-là ? Que faisait-elle les jours en question (ses badgeages en journée) ?
+
+SELECT e.nom, e.prenom, b.porte, b.sens, b.horodatage
+FROM employe e
+JOIN badgeage b ON e.id = b.employe_id
+WHERE e.id = 16 AND b.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18';
+
+-- On remarque que l'employe avec l'ID 13 s'appelle Julien Weber,qu'il est venu au bureau matin et après-midi ces 3 jours là et probablememnt pour travailler. Elle entre le matin, repart le midi et idem l'après-midi. Pas de badgeage le soir avec son badge. 
