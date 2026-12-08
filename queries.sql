@@ -83,3 +83,13 @@ JOIN transaction_cafe tc ON b.employe_id = tc.employe_id AND tc.horodatage::date
 WHERE tc.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18' AND tc.horodatage::time > '21:00';
 
 -- Le badge a servi 2 fois chacun de ces soirs-là après 21h. 
+
+--12. La question à 1 million : qui était physiquement présent·e ces soirs-là ? Le badge de la porte peut s'emprunter… mais on vient en voiture avec son propre badge de parking. Croise les accès parking avec les horaires des badgeages suspects.
+
+SELECT p.horodatage, b.employe_id AS badge_employe, p.employe_id AS parking_employe
+FROM badgeage b
+JOIN acces_parking p ON p.horodatage::date = b.horodatage::date 
+WHERE p.horodatage::time > '21:00' AND b.horodatage::time > '21:00' AND p.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18';
+
+-- le badge qui a ouverrt la porte appartient à l'employee avec l'iD 15 alors que le badge du parking appratient à l'employee avec l'ID 16
+
