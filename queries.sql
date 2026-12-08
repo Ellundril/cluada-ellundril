@@ -50,3 +50,36 @@ WHERE e.nom = 'Petit' AND e.prenom = 'Marc'
 GROUP BY heure 
 ORDER BY heure;
 -- Elle tire ses cafés à 8, 9, 10, 11, 14, 15 et 16 h. 
+
+-- Les choses qui clochent
+--8. Tous les badgeages effectués après 21h, triés par date. Observe les sens : des sorties tardives, c'est normal. Et le reste ?
+SELECT * 
+FROM badgeage
+WHERE horodatage::time > '21:00'
+ORDER BY horodatage::date;
+-- on remarque 3 entrees par la porte de derrière par l'employee avec l'ID 15
+
+-- 9. Isole les entrées après 21h. Qui ? Quelle porte ? Quelles dates ?
+SELECT * 
+FROM badgeage
+WHERE horodatage::time > '21:00' AND sens = 'entree'
+ORDER BY horodatage::date;
+-- 3 entrées par la porte arrière, employe_id = 15
+
+-- 10. Cette personne était-elle censée être là ? Croise avec la table conge : liste les badgeages effectués par un·e employé·e pendant l'un de ses congés.
+SELECT e.nom, e.prenom, e.id, c.date_debut, c.date_fin, b.horodatage
+FROM employe e
+JOIN conge c ON c.employe_id = e.id
+JOIN badgeage b ON b.employe_id = e.id
+WHERE b.horodatage::date BETWEEN c.date_debut AND c.date_fin;
+
+
+-- Cette personne était en congé durant ces 3 jours  ... Elle n'était donc pas censée être là. 
+
+--11. Le badge a aussi servi à la machine à café ces soirs-là. Prouve-le.
+SELECT b.employe_id, tc.boisson, b.horodatage::date
+FROM badgeage b
+JOIN transaction_cafe tc ON b.employe_id = tc.employe_id AND tc.horodatage::date = b.horodatage::date
+WHERE tc.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18' AND tc.horodatage::time > '21:00';
+
+-- Le badge a servi 2 fois chacun de ces soirs-là après 21h. 
