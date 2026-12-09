@@ -11,7 +11,7 @@ SELECT s.nom, count(e.id) AS nb_employees
 FROM service s
 JOIN employe e ON e.service_id = s.id
 GROUP BY s.nom
-ORDER BY nb_employees;
+ORDER BY nb_employees DESC;
 -- Il y a 7 services
 
 -- 3. Le chiffre d'affaires total de la machine à café sur la période, en euros.
