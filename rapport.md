@@ -16,3 +16,13 @@
 - Les **requêtes 12 et 13** permettent de voir que le badge du parking utilisé ces soirs-là est différent du badge qui a ouvert la porte arrière. Ce badge appartient à **Julien WEBER** qui était présent ces jours en questions en journée sur ses horaires de bureau, mais qui est revenu sur le parking les soirs et a ouvert les portes avec le badge d'une employée en congés.
 
 **Conclusion :** Pourquoi utilise-t-il le badge d'une autre employée si ce n'est pour cacher quelque chose ...
+
+## Phase 3 - justification des cardinalités
+
+### Cardinalité 1,n
+
+Un visiteur est reçu par un ou plusieurs employés (car il peut venir plusieurs fois)
+
+### Cardinalité 0,n
+
+Un employé reçoit de 0 à n visiteurs (Certains employés peuvent ne pas recevoir de visiteurs et d'autres pourront recevoir plusieurs visites.)
