@@ -103,3 +103,21 @@ JOIN badgeage b ON e.id = b.employe_id
 WHERE e.id = 16 AND b.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18';
 
 -- On remarque que l'employe avec l'ID 13 s'appelle Julien Weber,qu'il est venu au bureau matin et après-midi ces 3 jours là et probablememnt pour travailler. Elle entre le matin, repart le midi et idem l'après-midi. Pas de badgeage le soir avec son badge. 
+
+--------------------------------------------------------------
+---- Requêtes de vérification phase 3 -----------------------
+
+-- 14. les visites avec le nom du/de la visiteur·se ET de l'employé·e qui reçoit
+
+SELECT visite.dateVisite, visite.motif, v.nom AS nom_visiteur, v.prenom AS prenom_visiteur, e.nom AS nom_employe, e.prenom AS prenom_employe
+FROM Visite
+JOIN Visiteur v ON v.id = visite.idVisiteur 
+JOIN employe e ON e.id = visite.idEmploye;
+
+-- 15. le nombre de visites reçues par employé·e.
+SELECT e.nom, e.prenom, count(Visite.id) AS nb_visites
+FROM employe e
+LEFT JOIN Visite ON Visite.idEmploye = e.id
+GROUP BY e.nom, e.prenom
+ORDER BY nb_visites DESC;
+-- En enlevant le left devant join on peut n'avoir que les employés ayant reçu des visites. 
