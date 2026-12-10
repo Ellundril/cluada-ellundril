@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS Visite, Visiteur CASCADE;
+DROP TYPE IF EXISTS motif;
+
