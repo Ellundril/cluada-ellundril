@@ -15,5 +15,5 @@ INSERT INTO Visite (dateVisite, motif, idVisiteur, idEmploye) VALUES
 ('2026-05-11','livraison', 2, 6),
 ('2026-05-12','réunion', 1, 12),
 ('2026-05-13','entretien', 3, 33),
-('2026-05-15','autre', 5, 15),
+('2026-05-15','autre', 5, 15);
 
