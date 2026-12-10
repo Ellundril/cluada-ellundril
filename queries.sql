@@ -1,4 +1,5 @@
 -- Audit
+-- 
 
 -- 1. Liste des employés avec le nom de leur service, trié par service puis par nom
 SELECT e.nom, e.prenom, s.nom
@@ -60,14 +61,15 @@ ORDER BY horodatage::date;
 -- on remarque 3 entrees par la porte de derrière par l'employee avec l'ID 15
 
 -- 9. Isole les entrées après 21h. Qui ? Quelle porte ? Quelles dates ?
-SELECT * 
-FROM badgeage
+SELECT b.employe_id, e.nom, e.prenom,  b.horodatage, b.sens, b.porte
+FROM badgeage b
+JOIN employe e ON e.id = b.employe_id
 WHERE horodatage::time > '21:00' AND sens = 'entree'
 ORDER BY horodatage::date;
 -- 3 entrées par la porte arrière, employe_id = 15
 
 -- 10. Cette personne était-elle censée être là ? Croise avec la table conge : liste les badgeages effectués par un·e employé·e pendant l'un de ses congés.
-SELECT e.nom, e.prenom, e.id, c.date_debut, c.date_fin, b.horodatage
+SELECT e.nom, e.prenom, e.id, c.date_debut AS date_debut_conge, c.date_fin AS date_fin_conge, b.horodatage AS date_heure_presence
 FROM employe e
 JOIN conge c ON c.employe_id = e.id
 JOIN badgeage b ON b.employe_id = e.id
@@ -77,12 +79,12 @@ WHERE b.horodatage::date BETWEEN c.date_debut AND c.date_fin;
 -- Cette personne était en congé durant ces 3 jours  ... Elle n'était donc pas censée être là. 
 
 --11. Le badge a aussi servi à la machine à café ces soirs-là. Prouve-le.
-SELECT b.employe_id, tc.boisson, b.horodatage::date
-FROM badgeage b
-JOIN transaction_cafe tc ON b.employe_id = tc.employe_id AND tc.horodatage::date = b.horodatage::date
+SELECT DISTINCT b.horodatage, b.employe_id, tc.boisson
+FROM transaction_cafe tc
+JOIN badgeage b ON b.employe_id = tc.employe_id AND tc.horodatage::date = b.horodatage::date
 WHERE tc.horodatage::date BETWEEN '2026-06-16' AND '2026-06-18' AND tc.horodatage::time > '21:00';
 
--- Le badge a servi 2 fois chacun de ces soirs-là après 21h. 
+-- Le badge a servi une fois chacun de ces soirs-là.
 
 --12. La question à 1 million : qui était physiquement présent·e ces soirs-là ? Le badge de la porte peut s'emprunter… mais on vient en voiture avec son propre badge de parking. Croise les accès parking avec les horaires des badgeages suspects.
 
